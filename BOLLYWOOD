@@ -1,0 +1,102 @@
+import time
+vowels = ['A', 'E', 'I', 'O', 'U']
+def printmovie(name):
+    print("****BOLLY-WOOD****")
+    time.sleep(1)
+    for i in name:
+        time.sleep(0.05)
+        if i in vowels:
+            print(i, end = " ")
+
+        elif i == " ":
+            print("/", end = " ")
+        else:
+            print("__", end = " ")
+
+    print("\n")
+
+def printboard(name, rightguessed):
+    for i in name:                
+        if i in vowels:
+            print(i, end = " ")
+        elif i == " ":
+            print("/", end = " ")
+        elif i in rightguessed:
+            print(f"'{i}'", end = " ")
+        else:
+            print("__", end = " ")
+    print("\n" *2)
+    
+
+def guessmovie(name):
+    unique_consonants = ""
+    for i in name:
+        if (i not in vowels) and (i != " ") and (i not in unique_consonants):
+            unique_consonants += i
+    bollywood = "BOLLYWOOD"
+    k = 1
+    guessed, wrongguessed, rightguessed = [], [], []
+
+    while len(bollywood) != 0:
+        time.sleep(1)
+        guess = input(f"your {k} guess: ").upper().strip()
+        k += 1
+        if len(guess) > 1:
+            time.sleep(1)
+            k -= 1
+            print("Error, enter only one alphabet\n")           
+            continue
+
+        if not guess.isalpha():
+            k -= 1
+            print("Sorry, You can only input alphabets: ")
+            continue
+        elif guess in vowels:
+            time.sleep(1)
+            print(f"{guess} is a Vowel")
+            continue
+        if guess in guessed:
+            time.sleep(1)
+            print("You already tried with this alphabet. \n")
+            continue
+
+        guessed.append(guess)
+
+        if guess in name:
+            rightguessed.append(guess)
+        else:
+            wrongguessed.append(guess)
+
+
+        if guess in wrongguessed:
+            time.sleep(1)
+            print("Oops, wrong guess....")
+            time.sleep(0.5)
+            print("Wrongguessed: ", wrongguessed)  
+            time.sleep(0.5)         
+            bollywood = bollywood[1:]
+            print(bollywood)
+            printboard(name, rightguessed)
+            continue
+
+        else:
+            time.sleep(1)
+            print("Woah! you caught one")
+            time.sleep(1)
+            printboard(name, rightguessed)
+            
+
+        if len(unique_consonants) == len(rightguessed):
+            print("YOU WON!!!")
+            print("The movie was indeed:", name)
+            break
+
+    else:
+        print("You lost")
+        print("The movie was:", name)
+        
+name = input("Enter the movie name: ")
+print(" \n" * 20)
+name = name.upper()
+printmovie(name)
+guessmovie(name)
